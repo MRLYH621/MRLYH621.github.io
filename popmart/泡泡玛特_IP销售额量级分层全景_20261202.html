@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>泡泡玛特 · IP 销售额量级分层全景（2023–2026E）</title>
+<meta name="description" content="按100亿/50亿/20亿/10亿量级统计泡泡玛特各IP销售额，含历年迁移、2026全年三情景、集中度与口径说明。">
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.5.0/dist/echarts.min.js"></script>
+<style>
+:root{--bg:#f5f6f8;--card:#fff;--card2:#f8f9fb;--line:#e3e6ea;--txt:#1a2028;--sub:#6b7480;--blue:#2563c9;--amber:#d98a00;--teal:#0d9488;--up:#d92b2b;--down:#1a9c5b;--red:#d1001f;--pink:#e0508a;--purple:#7c4dff}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--txt);font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.7;padding:0 14px 60px;font-size:14px}
+.wrap{max-width:1040px;margin:0 auto}
+.topbar{position:sticky;top:0;z-index:50;background:rgba(245,246,248,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);margin:0 -14px 0;padding:10px 14px}
+.topbar-in{max-width:1040px;margin:0 auto;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.topbar .logo{font-weight:800;font-size:15px;color:var(--red);letter-spacing:.5px;white-space:nowrap}
+.topbar .logo small{font-weight:500;color:var(--sub);font-size:11px;margin-left:6px;letter-spacing:0}
+.topbar nav{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
+.topbar nav a{font-size:11.5px;color:var(--sub);padding:4px 9px;border-radius:6px;text-decoration:none;white-space:nowrap}
+.topbar nav a:hover{background:#fdeef3;color:var(--pink)}
+.cover{background:linear-gradient(120deg,#fff 0%,#fff6f9 45%,#f2f8ff 100%);border:1px solid var(--line);border-top:5px solid var(--red);border-radius:16px;padding:32px 34px 28px;margin:20px 0 18px;position:relative;overflow:hidden}
+.cover .kicker{font-size:11px;letter-spacing:2px;color:var(--pink);font-weight:700;margin-bottom:10px}
+.cover h1{font-size:29px;font-weight:820;line-height:1.25;margin-bottom:9px;letter-spacing:.3px}
+.cover h1 em{font-style:normal;color:var(--red)}
+.cover .lead{font-size:14px;color:var(--sub);max-width:810px;line-height:1.75;margin-bottom:18px}
+.cover .lead b{color:var(--txt)}
+.cover .badges{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.cover .badge{font-size:11px;background:#fff;border:1px solid var(--line);border-radius:20px;padding:4px 12px;color:var(--sub)}
+.cover .metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.cover .m{background:#fff;border:1px solid var(--line);border-radius:11px;padding:13px 12px;border-top:3px solid var(--blue)}
+.cover .m:nth-child(2){border-top-color:var(--pink)}.cover .m:nth-child(3){border-top-color:var(--amber)}.cover .m:nth-child(4){border-top-color:var(--teal)}
+.cover .m .k{font-size:11px;color:var(--sub);margin-bottom:4px}
+.cover .m .v{font-size:22px;font-weight:820;letter-spacing:.3px}
+.cover .m .s{font-size:10.5px;color:var(--sub);margin-top:3px}
+h1{font-size:22px;font-weight:780;margin-bottom:6px;line-height:1.35}
+.sub{color:var(--sub);font-size:12.5px;line-height:1.6}
+.warn{background:#fff7e8;border:1px solid #f0d59a;color:#8a5e00;border-radius:8px;padding:11px 14px;font-size:12.5px;margin:14px 0;line-height:1.72}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin-bottom:16px;box-shadow:0 1px 3px rgba(0,0,0,.03)}
+.card.pink{border-top:4px solid var(--pink)}.card.blue{border-top:4px solid var(--blue)}.card.amber{border-top:4px solid var(--amber)}.card.teal{border-top:4px solid var(--teal)}.card.purple{border-top:4px solid var(--purple)}
+.card h2{font-size:18px;margin-bottom:6px;line-height:1.4}
+.card h2 .en{font-size:11px;color:var(--sub);font-weight:500;margin-left:8px;letter-spacing:1px}
+.card h3{font-size:14px;margin:18px 0 8px;color:var(--teal);font-weight:700}
+.card .sec-sub{color:var(--sub);font-size:12px;margin:2px 0 14px}
+.tldr{background:linear-gradient(135deg,#fdf0f5,#fbf8f2);border:1px solid #f3d2df}
+.big{font-size:19px;font-weight:800;color:var(--red);margin:10px 0;line-height:1.45}
+table{width:100%;border-collapse:collapse;font-size:12px;margin:10px 0}
+th,td{border:1px solid var(--line);padding:7px 9px;text-align:right;vertical-align:top}
+th{background:var(--card2);color:var(--sub);font-weight:650}
+td:first-child,th:first-child{text-align:left}
+td.l,th.l{text-align:left}
+tr.total{background:#fdf0f5;font-weight:750}
+tr.hi{background:#f0f7f2}
+tr.fade{background:#fafbfc;color:var(--sub)}
+tr.err{background:#fdeeee}
+.up{color:var(--up)}.down{color:var(--down)}.blu{color:var(--blue)}.amb{color:var(--amber)}.pur{color:var(--purple)}.teal{color:var(--teal)}.mut{color:var(--sub)}.red{color:var(--red)}
+.strong{font-weight:750}
+.hl{background:#fdf0f5;border-left:3px solid var(--pink);padding:10px 13px;border-radius:6px;font-size:12.5px;margin:11px 0;line-height:1.72}
+.hl.g{background:#eaf7f0;border-left-color:var(--teal)}
+.hl.a{background:#fff8e8;border-left-color:var(--amber)}
+.hl.r{background:#fdeeee;border-left-color:var(--up)}
+.hl.b{background:#eef4fd;border-left-color:var(--blue)}
+.note{font-size:11px;color:var(--sub);margin-top:9px;line-height:1.65}
+ul{margin:6px 0 0 18px;font-size:12.5px}li{margin-bottom:6px;line-height:1.65}
+.chartbox{width:100%;height:400px;margin-top:14px}
+.chartbox.sm{height:340px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.box{background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:14px}
+.box .t{font-size:12.5px;font-weight:700;margin-bottom:6px}
+.box .d{font-size:11.5px;color:var(--sub);line-height:1.6}
+.metric{background:var(--card2);border-radius:10px;padding:13px;text-align:center}
+.metric .lab{font-size:11px;color:var(--sub)}
+.metric .num{font-size:19px;font-weight:800;margin:4px 0}
+.metric .pct{font-size:11px;color:var(--sub)}
+.metric.b100{background:#fdeeee}.metric.b50{background:#fff2e3}.metric.b20{background:#eef4fd}.metric.b10{background:#f0f7f2}
+.tag{font-size:10px;background:var(--card2);border:1px solid var(--line);border-radius:20px;padding:2px 9px;color:var(--sub);vertical-align:middle}
+.tag.ok{background:#eaf7f0;color:#0d7a68;border-color:#bfe6dc}.tag.est{background:#fff8e8;color:#8a5e00;border-color:#f0d59a}
+.toc{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}
+.toc a{display:flex;align-items:center;gap:10px;background:var(--card2);border:1px solid var(--line);border-radius:9px;padding:10px 13px;text-decoration:none;color:var(--txt);transition:all .15s}
+.toc a:hover{border-color:var(--pink);background:#fdf0f5;transform:translateX(2px)}
+.toc a .n{font-size:16px;font-weight:820;color:var(--pink);min-width:24px}
+.toc a .tt{font-size:12.5px;font-weight:650}
+.toc a .dd{font-size:10.5px;color:var(--sub);margin-top:1px}
+.foot{font-size:10.5px;color:var(--sub);margin-top:22px;padding:16px;border-top:1px solid var(--line);line-height:1.75}
+.backtop{display:inline-block;margin-left:8px;font-size:11px;color:var(--pink);text-decoration:none}
+.src{font-size:10px;color:var(--sub);margin-top:4px}
+.lvl{display:inline-block;font-size:10px;padding:2px 7px;border-radius:5px;font-weight:650}
+.lvl.l100{background:#fdeeee;color:#b91c1c}.lvl.l50{background:#fff2e3;color:#a05a00}.lvl.l20{background:#eef4fd;color:#1d4ea8}.lvl.l10{background:#f0f7f2;color:#0d7a68}.lvl.l0{background:#f2f3f5;color:#7a7f8c}
+@media(max-width:680px){.cover{padding:26px 22px}.cover h1{font-size:23px}.cover .metrics{grid-template-columns:1fr 1fr}.grid2,.grid3,.grid4,.toc{grid-template-columns:1fr}table{font-size:10.5px}.chartbox{height:340px}.topbar nav{display:none}}
+</style>
+</head>
+<body>
+
+<div class="topbar"><div class="topbar-in">
+  <div class="logo">泡泡玛特 · IP 量级分层<small>2023–2026E / 2026.12.02</small></div>
+  <nav><a href="#s0">结论</a><a href="#s1">分层全景</a><a href="#s2">明细</a><a href="#s3">历年迁移</a><a href="#s4">集中度</a><a href="#s5">口径</a><a href="#s6">跟踪</a></nav>
+</div></div>
+
+<div class="wrap">
+
+<div class="cover">
+  <div class="kicker">IP PORTFOLIO · REVENUE TIER ANALYSIS</div>
+  <h1>100 亿、50 亿、20 亿、10 亿：<br><em>泡泡玛特 IP 销售额量级分层全景</em></h1>
+  <div class="lead">2025 年是<b>唯一的百亿 IP 年</b>（LABUBU 141.6 亿），2026 年这一档将<b>归零</b>。取而代之的是 2 个 50 亿级 + 3 个 20 亿级。本报告把 2023–2026E 所有单列 IP 按金额分档，逐层统计数量、占比与迁移路径——<b>难点不在总量下滑，而在头部真空由谁填上。</b></div>
+  <div class="badges">
+    <span class="badge">官方口径：2023/2024/2025/2025H1/2026H1</span>
+    <span class="badge">推演口径：2026Q3E / 2026E 三情景</span>
+    <span class="badge">单位：人民币亿元</span>
+    <span class="badge">核验 2026-12-02</span>
+  </div>
+  <div class="metrics">
+    <div class="m"><div class="k">100 亿+ IP</div><div class="v">1 → 0</div><div class="s">2025 有 / 2026E 无</div></div>
+    <div class="m"><div class="k">50–100 亿 IP</div><div class="v">0 → 2</div><div class="s">LABUBU + 星星人</div></div>
+    <div class="m"><div class="k">20–50 亿 IP</div><div class="v">5 → 3</div><div class="s">第二梯队收窄</div></div>
+    <div class="m"><div class="k">CR1 集中度</div><div class="v">38.1% → 23.7%</div><div class="s">分散但含主动退坡</div></div>
+  </div>
+</div>
+
+<div class="card pink" id="s0">
+  <h2>00 · 结论先行 <span class="en">THE BOTTOM LINE</span></h2>
+  <div class="sec-sub">一页看懂量级结构的变化</div>
+  <div class="big">2025 是"单峰极端"，2026E 是"双核 + 三强"。</div>
+  <ul>
+    <li><b>百亿档消失：</b>LABUBU 从 141.6 亿腰斩到 75.0 亿（−47%），2026 全年不再有单 IP 破百亿。这是结构性事件，不是周期波动——它意味着公司的"超级单品红利"阶段性结束。</li>
+    <li><b>星星人完成接棒：</b>从 20.6 亿冲到 57.4 亿（+179%），半年口径已达 26.5 亿（+580.6%），是唯一进入 50 亿档的新 IP。它的可持续性决定 2027 是否还有第二个百亿候选。</li>
+    <li><b>20 亿档反而收窄：</b>2025 有 5 个（SKULLPANDA/CRYBABY/MOLLY/DIMOO/星星人），2026E 只剩 3 个（CRYBABY/DIMOO/SKULLPANDA）——MOLLY 跌到 15.5 亿、星星人升级到 50 亿档，中间层被两头抽走。</li>
+    <li><b>集中度名义改善：</b>CR1 从 38.1% 降到 23.7%，CR5 从 70.9% 降到 69.5%。但 CR1 下降主要来自 LABUBU 退坡（−66.6 亿），不是其他 IP 同步放大——"分散"里含下降，别直接读成矩阵变厚。</li>
+    <li><b>三情景不改变分层：</b>悲观/中性/乐观下，单 IP 量级分布都是「2 个 50 亿 + 3 个 20 亿 + 2 个 10 亿 + 1 个 <10 亿」。差别只在金额绝对值（301–330 亿），不在结构。</li>
+  </ul>
+  <div class="hl b"><b>口径警告：</b>「授权 IP」（33.4 亿）与「其他艺术家 IP」（21.2 亿）是<b>聚合项，不是单一 IP</b>。它们金额够 20 亿档，但不能算作"一个 20 亿 IP"。本报告的量级统计仅针对 8 个可核对的单 IP；官方所称"2025 年 17 个 IP 过亿、6 个破 20 亿"包含藏在聚合项里的未单列 IP。</div>
+  <a class="backtop" href="#s0">↑ 回到顶部</a>
+</div>
+
+<div class="card blue" id="s1">
+  <h2>01 · 2026E 量级分层全景 <span class="en">TIER LANDSCAPE</span></h2>
+  <div class="sec-sub">中性情景基准 · 三情景金额区间</div>
+  <div class="grid4">
+    <div class="metric b100"><div class="lab">100 亿+</div><div class="num">0 个</div><div class="pct">2025 为 1 个</div></div>
+    <div class="metric b50"><div class="lab">50–100 亿</div><div class="num">2 个</div><div class="pct">75.0 / 57.4</div></div>
+    <div class="metric b20"><div class="lab">20–50 亿</div><div class="num">3 个</div><div class="pct">29.9 / 29.9 / 28.0</div></div>
+    <div class="metric b10"><div class="lab">10–20 亿</div><div class="num">2 个</div><div class="pct">19.0 / 15.5</div></div>
+  </div>
+
+  <h3>表 1｜2026E 全年各 IP 金额（三情景，人民币亿元）</h3>
+  <table>
+    <thead><tr><th class="l">IP</th><th>2025 实际</th><th>悲观 E</th><th>中性 E</th><th>乐观 E</th><th>中性占比</th><th>中性同比</th><th class="l">量级</th></tr></thead>
+    <tbody>
+      <tr class="hi"><td class="l"><b>LABUBU</b>（THE MONSTERS）</td><td>141.61</td><td>71.8</td><td><b>75.0</b></td><td>77.8</td><td>23.7%</td><td class="down">−47.0%</td><td class="l"><span class="lvl l50">50 亿+</span></td></tr>
+      <tr class="hi"><td class="l"><b>星星人</b>（Twinkle Twinkle）</td><td>20.56</td><td>54.1</td><td><b>57.4</b></td><td>60.3</td><td>18.1%</td><td class="up">+179.4%</td><td class="l"><span class="lvl l50">50 亿+</span></td></tr>
+      <tr><td class="l">授权 IP <span class="tag est">聚合</span></td><td>33.82</td><td>31.7</td><td>33.4</td><td>34.8</td><td>10.5%</td><td class="down">−1.2%</td><td class="l"><span class="lvl l20">20 亿+</span></td></tr>
+      <tr><td class="l">DIMOO</td><td>27.77</td><td>28.4</td><td><b>29.9</b></td><td>31.1</td><td>9.4%</td><td class="up">+7.6%</td><td class="l"><span class="lvl l20">20 亿+</span></td></tr>
+      <tr><td class="l">CRYBABY</td><td>29.29</td><td>28.4</td><td><b>29.9</b></td><td>31.1</td><td>9.4%</td><td class="up">+2.0%</td><td class="l"><span class="lvl l20">20 亿+</span></td></tr>
+      <tr><td class="l">SKULLPANDA</td><td>35.40</td><td>26.7</td><td><b>28.0</b></td><td>29.2</td><td>8.8%</td><td class="down">−20.9%</td><td class="l"><span class="lvl l20">20 亿+</span></td></tr>
+      <tr><td class="l">其他艺术家 IP <span class="tag est">聚合</span></td><td>24.64</td><td>20.2</td><td>21.2</td><td>22.1</td><td>6.7%</td><td class="down">−14.0%</td><td class="l"><span class="lvl l20">20 亿+</span></td></tr>
+      <tr><td class="l">HIRONO 小野</td><td>17.35</td><td>18.1</td><td><b>19.0</b></td><td>19.9</td><td>6.0%</td><td class="up">+9.7%</td><td class="l"><span class="lvl l10">10 亿+</span></td></tr>
+      <tr><td class="l">MOLLY</td><td>28.97</td><td>14.8</td><td><b>15.5</b></td><td>16.1</td><td>4.9%</td><td class="down">−46.4%</td><td class="l"><span class="lvl l10">10 亿+</span></td></tr>
+      <tr><td class="l">Zsiga</td><td class="mut">未单列</td><td>5.3</td><td>5.6</td><td>5.9</td><td>1.8%</td><td class="mut">—</td><td class="l"><span class="lvl l0">&lt;10 亿</span></td></tr>
+      <tr><td class="l">外采及其他 <span class="tag est">非 IP</span></td><td>3.32</td><td>1.9</td><td>2.0</td><td>2.1</td><td>0.6%</td><td class="down">−39.8%</td><td class="l"><span class="lvl l0">&lt;10 亿</span></td></tr>
+      <tr class="total"><td class="l">合计</td><td>371.20</td><td>301.5</td><td>317.0</td><td>330.4</td><td>100%</td><td class="down">−14.6%</td><td class="l">—</td></tr>
+    </tbody>
+  </table>
+  <div class="note">2025 实际来自年度业绩公告原表；2026E 为 H1 官方金额 + H2 份额趋势推演（Q3E 67.9 亿按官方 −47.5% 中值倒推；Q4E 61.9/77.4/90.8 亿对应悲观/中性/乐观）。Zsiga 2025 年报并入「其他艺术家 IP」，无单列值，故 2025 列的 24.64 亿含 Zsiga 等，与 2026E 的 21.2 亿 + Zsiga 5.6 亿口径不完全可比。</div>
+  <div class="chartbox" id="c1"></div>
+  <a class="backtop" href="#s0">↑ 回到顶部</a>
+</div>
+
+<div class="card teal" id="s2">
+  <h2>02 · 单 IP 明细卡 <span class="en">IP PROFILES</span></h2>
+  <div class="sec-sub">H1 官方已实现 / H2 推演 / 全年 E / 归属</div>
+  <div class="grid2">
+    <div class="box"><div class="t">LABUBU · 50 亿档守门员 <span class="lvl l50">75.0</span></div><div class="d">H1 44.54（−7.5%）｜H2E 30.49｜全年 75.0（−47%）。占比 38.1%→23.7%。永久自有。Q3 海外线上 −45~50%、美洲 −70~75% 是主要失血点。2027 能否止跌，决定它是否跌出 50 亿档。</div></div>
+    <div class="box"><div class="t">星星人 · 唯一新晋 50 亿 <span class="lvl l50">57.4</span></div><div class="d">H1 26.50（+580.6%）｜H2E 30.94｜全年 57.4（+179%）。占比 5.5%→18.1%。外部独家（大欣）。H2 绝对值首次超过 LABUBU 的增量——但 Q3 电话会仅称"海外营销重点"，无金额披露，需年报验证。</div></div>
+    <div class="box"><div class="t">CRYBABY · 稳住 20 亿 <span class="lvl l20">29.9</span></div><div class="d">H1 16.33（+34.0%）｜H2E 13.54｜全年 29.9（+2.0%）。新锐签约。增长几乎停摆但仍守住 20 亿档，是"第二梯队不塌"的关键一环。</div></div>
+    <div class="box"><div class="t">DIMOO · 稳住 20 亿 <span class="lvl l20">29.9</span></div><div class="d">H1 16.19（+46.5%）｜H2E 13.69｜全年 29.9（+7.6%）。买断自有。7 月皮克斯联名在欧美上线，是第二梯队里唯一有明确海外新增动作的 IP。</div></div>
+    <div class="box"><div class="t">SKULLPANDA · 退坡 <span class="lvl l20">28.0</span></div><div class="d">H1 15.51（+27.1%）｜H2E 12.49｜全年 28.0（−20.9%）。买断自有。从 2025 的 35.4 亿退到 28.0 亿，H1 正增长但全年转负，说明 H2 高基数压力集中。</div></div>
+    <div class="box"><div class="t">HIRONO 小野 · 逼近 20 亿 <span class="lvl l10">19.0</span></div><div class="d">H1 10.09｜H2E 8.94｜全年 19.0（+9.7%）。内部 PDC。离 20 亿档只差 1 亿，是最可能升级到 20 亿级的候选。</div></div>
+    <div class="box"><div class="t">MOLLY · 跌出 20 亿 <span class="lvl l10">15.5</span></div><div class="d">H1 9.01（−33.6%）｜H2E 6.53｜全年 15.5（−46.4%）。买断自有（2006 生）。二十周年反而腰斩，是本期唯一明显失速的老 IP，也是 20 亿档从 5→3 的主因之一。</div></div>
+    <div class="box"><div class="t">Zsiga · 10 亿以下 <span class="lvl l0">5.6</span></div><div class="d">H1 2.98（+41.2%）｜H2E 2.64｜全年 5.6。内部签约。高盛渠道跟踪称 9 月新品亮点转向 Zsiga 等手办，但金额体量仍小，短期难成量级变量。</div></div>
+  </div>
+  <div class="hl a"><b>聚合项不算单 IP：</b>授权 IP（33.4 亿，含迪士尼等联名商品）与其他艺术家 IP（21.2 亿，含 PUCKY、小甜豆、BUNNY、PEACH RIOT 等 20+ 个未单列 IP）虽然金额达标，但本质是多 IP 合集。真正的"单 IP 20 亿俱乐部"只有 3 个。<a href="#s5" style="color:var(--pink);font-weight:700">详见口径说明 →</a></div>
+  <a class="backtop" href="#s0">↑ 回到顶部</a>
+</div>
+
+<div class="card amber" id="s3">
+  <h2>03 · 历年量级迁移 <span class="en">TIER MIGRATION</span></h2>
+  <div class="sec-sub">2023 → 2026E：谁进档、谁退档</div>
+  <h3>表 2｜各年单 IP 量级数量（仅 7–8 个可核对单 IP，半年度不可与全年直接比）</h3>
+  <table>
+    <thead><tr><th class="l">期间</th><th class="l">总营收</th><th>100 亿+</th><th>50–100 亿</th><th>20–50 亿</th><th>10–20 亿</th><th>&lt;10 亿</th><th class="l">结构特征</th></tr></thead>
+    <tbody>
+      <tr class="fade"><td class="l">2023 全年</td><td class="l">63.0</td><td>0</td><td>0</td><td>0</td><td>2</td><td>5</td><td class="l">MOLLY / SKULLPANDA 双 10 亿级，高度分散</td></tr>
+      <tr class="fade"><td class="l">2024 全年</td><td class="l">130.4</td><td>0</td><td>0</td><td>2</td><td>2</td><td>3</td><td class="l">LABUBU 30.4 首进 20 亿档，MOLLY 20.9 跟进</td></tr>
+      <tr class="hi"><td class="l"><b>2025 全年</b></td><td class="l">371.2</td><td><b>1</b></td><td>0</td><td><b>5</b></td><td>1</td><td>0</td><td class="l">峰值年：LABUBU 单 IP 破百亿，5 个 20 亿级</td></tr>
+      <tr class="fade"><td class="l">2025H1</td><td class="l">138.8</td><td>0</td><td>0</td><td>1</td><td>4</td><td>2</td><td class="l">半年口径：LABUBU 48.1 尚未破百亿</td></tr>
+      <tr class="fade"><td class="l">2026H1</td><td class="l">171.7</td><td>0</td><td>0</td><td>2</td><td>4</td><td>1</td><td class="l">星星人 26.5 进 20 亿档，MOLLY 跌出</td></tr>
+      <tr class="hi"><td class="l"><b>2026E 中性</b></td><td class="l">317.0</td><td><b>0</b></td><td><b>2</b></td><td><b>3</b></td><td>2</td><td>1</td><td class="l">双核（LABUBU/星星人）+ 三强（CRY/DIMOO/SP）</td></tr>
+    </tbody>
+  </table>
+  <div class="hl"><b>迁移路径：</b>2023「2 个 10 亿」→ 2024「2 个 20 亿」→ 2025「1 个 100 亿 + 5 个 20 亿」→ 2026E「2 个 50 亿 + 3 个 20 亿」。三年内量级中枢从 10 亿抬到 50 亿，但 2026 的抬升伴随总盘 −14.6%，是<b>结构升级而非规模升级</b>。</div>
+  <div class="chartbox" id="c2"></div>
+  <a class="backtop" href="#s0">↑ 回到顶部</a>
+</div>
+
+<div class="card purple" id="s4">
+  <h2>04 · 集中度：分散的真相 <span class="en">CONCENTRATION</span></h2>
+  <div class="sec-sub">CR1 / CR3 / CR5 / CR7 · 单 IP 金额 ÷ 总营收</div>
+  <div class="grid4">
+    <div class="metric"><div class="lab">CR1</div><div class="num">38.1→23.7%</div><div class="pct">−14.4pct</div></div>
+    <div class="metric"><div class="lab">CR3</div><div class="num">55.6→51.2%</div><div class="pct">−4.4pct</div></div>
+    <div class="metric"><div class="lab">CR5</div><div class="num">70.9→69.5%</div><div class="pct">−1.4pct</div></div>
+    <div class="metric"><div class="lab">CR7</div><div class="num">81.1→80.4%</div><div class="pct">−0.7pct</div></div>
+  </div>
+  <div class="hl g"><b>读数：</b>CR1 大幅下降，CR5/CR7 几乎没动。这说明头部单 IP 的份额被<b>第二梯队内部重新分配</b>，而不是被长尾稀释。LABUBU 让出的 14.4pct 中，星星人拿走约 12.6pct（5.5%→18.1%），其余 IP 合计只分到不到 2pct。<b>本质是"换龙头"，不是"去头部化"。</b></div>
+  <div class="chartbox sm" id="c3"></div>
+  <a class="backtop" href="#s0">↑ 回到顶部</a>
+</div>
+
+<div class="card" id="s5">
+  <h2>05 · 口径与来源 <span class="en">METHODOLOGY</span></h2>
+  <div class="warn"><b>先读这条：</b>2026Q3 公告（港交所 2026-10-27）是自愿性业务更新，<b>只有同比区间、无绝对额、无利润、无按 IP 拆分</b>，且未经审核。本报告的 2026Q3E / 2026E 数字全部是模型推演，与财报原表性质不同。公司历来不披露单季按 IP 拆分，2027-03 的 2026 年报也只给全年口径；因此推演里 Q3 单季的分 IP 数字<b>永远无法被直接验证</b>，能被验证的只有全年各 IP 合计。</div>
+  <h3>推演方法</h3>
+  <ul>
+    <li><b>H1 金额：</b>2026 中期业绩公告「根據 IP 劃分的收入」原表，100% 官方。</li>
+    <li><b>H2 总额：</b>Q3 按 2025Q3 倒推基数 129.3 亿 ×（1−47.5%）= 67.9 亿；Q4 按 2025Q4 约 103.2 亿的 −40%/−25%/−12% 得悲观/中性/乐观三档。</li>
+    <li><b>H2 分 IP：</b>以 H1 各 IP 份额为基线，按趋势乘数调整（星星人 ×1.45、LABUBU ×0.85、MOLLY ×0.90、HIRONO/授权IP/Zsiga ×1.10、DIMOO/CRYBABY ×1.03–1.05，其余 ×1.00），归一化后分摊 H2 总额。依据：Q3 电话会「亚太前六大 IP 贡献超 60%」「星星人为海外营销重点」「LABUBU 海外增长放缓」。</li>
+    <li><b>量级口径：</b>只对 8 个可核对单 IP 分档；「授权 IP」「其他艺术家 IP」为聚合项，「外采及其他」非 IP，单列展示但不计入单 IP 量级统计。</li>
+    <li><b>Zsiga 可比性：</b>2025 年报将其并入「其他艺术家 IP」，2026 中报重新单列（2.98 亿）。跨年比较时 2025 的"其他艺术家 24.64 亿"含 Zsiga。</li>
+  </ul>
+  <h3>数据来源</h3>
+  <div class="src">
+    <span>港交所 2025 年度业绩公告 · 2026-03-25</span>
+    <span>港交所 2026 中期业绩公告 · 2026-08-20</span>
+    <span>港交所 2024 年度业绩公告 · 2025-03-26</span>
+    <span>2026 Q3 最新业务状况 · 2026-10-27（仅同比区间）</span>
+    <span>2026 Q1 最新业务状况 · 2026-05-12（+75%~80%）</span>
+    <span>2026 Q3 业绩电话会公开报道（每日经济新闻、中国经济网）</span>
+    <span>券商测算：华福 2026E 310 亿、浦银 2025Q3 120–130 亿</span>
+  </div>
+  <a class="backtop" href="#s0">↑ 回到顶部</a>
+</div>
+
+<div class="card blue" id="s6">
+  <h2>06 · 跟踪清单 <span class="en">WHAT TO WATCH</span></h2>
+  <div class="sec-sub">三个可验证的裁决点</div>
+  <div class="grid3">
+    <div class="box"><div class="t">① 2027-03 年报</div><div class="d">看全年各 IP 合计是否落在推演区间：LABUBU 72–78 亿、星星人 54–60 亿。若星星人 <50 亿，50 亿档"双核"证伪，量级结构退回单核。</div></div>
+    <div class="box"><div class="t">② 星星人 H1 2027</div><div class="d">能否连续两个半年度维持 25 亿+。一次爆发是爆款，两次才是 IP。这是它能否冲击百亿档的唯一前置条件。</div></div>
+    <div class="box"><div class="t">③ HIRONO 升级</div><div class="d">2026E 19.0 亿，离 20 亿档仅差 1 亿。若 2027 进档，20 亿俱乐部从 3 个回到 4 个，第二梯队才算真正补位。</div></div>
+  </div>
+  <div class="hl r"><b>下行情景：</b>若 LABUBU 继续跌破 50 亿（−33% 以上）且星星人停在 40 亿档，则 2027 会出现"无 50 亿 IP、只有 3 个 20 亿"的空心结构——对应总报告里成熟期 333 亿利润情景，估值锚应从 25× 切到 12–15×。</div>
+  <a class="backtop" href="#s0">↑ 回到顶部</a>
+</div>
+
+<div class="foot">
+  数据整理：2026-12-02 · 官方原表与模型推演已分色/分标签标注 · 单位人民币亿元 · 聚合项与单 IP 分列统计。<br>
+  仅供个人投资学习，不构成投资建议。市场有风险，投资需谨慎。过往表现不预示未来收益。
+</div>
+
+</div>
+
+<script>
+var C={blue:'#2563c9',pink:'#e0508a',amber:'#d98a00',teal:'#0d9488',red:'#d1001f',purple:'#7c4dff',gray:'#9aa3b0',grid:'#e8ebef',txt:'#6b7480'};
+function mk(id,opt){var el=document.getElementById(id);if(!el)return;var ch=echarts.init(el);ch.setOption(opt);window.addEventListener('resize',function(){ch.resize()})}
+var base={textStyle:{fontFamily:'-apple-system,PingFang SC,Microsoft YaHei,sans-serif'},tooltip:{trigger:'axis',axisPointer:{type:'shadow'}},legend:{data:[],top:0,textStyle:{fontSize:11,color:C.txt}},grid:{left:52,right:18,top:42,bottom:38},xAxis:{axisLabel:{fontSize:11,color:C.txt},axisLine:{lineStyle:{color:C.grid}}},yAxis:{axisLabel:{fontSize:11,color:C.txt},splitLine:{lineStyle:{color:C.grid}}}};
+
+var c1=JSON.parse(JSON.stringify(base));
+c1.legend.data=['2025 实际','2026E 悲观','2026E 中性','2026E 乐观'];
+c1.xAxis={type:'category',data:['LABUBU','星星人','授权IP','DIMOO','CRYBABY','SKULLPANDA','HIRONO','MOLLY','其他艺术家','Zsiga'],axisLabel:{fontSize:10,color:C.txt,interval:0,rotate:30},axisLine:{lineStyle:{color:C.grid}}};
+c1.yAxis={type:'value',name:'亿元',axisLabel:{fontSize:11,color:C.txt},splitLine:{lineStyle:{color:C.grid}}};
+c1.series=[
+ {name:'2025 实际',type:'bar',data:[141.61,20.56,33.82,27.77,29.29,35.40,17.35,28.97,24.64,0],itemStyle:{color:C.gray}},
+ {name:'2026E 悲观',type:'bar',data:[71.8,54.1,31.7,28.4,28.4,26.7,18.1,14.8,20.2,5.3],itemStyle:{color:C.blue}},
+ {name:'2026E 中性',type:'bar',data:[75.0,57.4,33.4,29.9,29.9,28.0,19.0,15.5,21.2,5.6],itemStyle:{color:C.pink}},
+ {name:'2026E 乐观',type:'bar',data:[77.8,60.3,34.8,31.1,31.1,29.2,19.9,16.1,22.1,5.9],itemStyle:{color:C.amber}}
+];
+mk('c1',c1);
+
+var c2=JSON.parse(JSON.stringify(base));
+c2.legend.data=['100 亿+','50–100 亿','20–50 亿','10–20 亿','<10 亿'];
+c2.xAxis={type:'category',data:['2023','2024','2025','2026E 中性'],axisLabel:{fontSize:11,color:C.txt},axisLine:{lineStyle:{color:C.grid}}};
+c2.yAxis={type:'value',name:'IP 个数',min:0,max:6,interval:1,axisLabel:{fontSize:11,color:C.txt},splitLine:{lineStyle:{color:C.grid}}};
+c2.series=[
+ {name:'100 亿+',type:'bar',stack:'t',data:[0,0,1,0],itemStyle:{color:C.red}},
+ {name:'50–100 亿',type:'bar',stack:'t',data:[0,0,0,2],itemStyle:{color:C.amber}},
+ {name:'20–50 亿',type:'bar',stack:'t',data:[0,2,5,3],itemStyle:{color:C.blue}},
+ {name:'10–20 亿',type:'bar',stack:'t',data:[2,2,1,2],itemStyle:{color:C.teal}},
+ {name:'<10 亿',type:'bar',stack:'t',data:[5,3,0,1],itemStyle:{color:C.gray}}
+];
+mk('c2',c2);
+
+var c3=JSON.parse(JSON.stringify(base));
+c3.legend.data=['2025 实际','2026E 中性'];
+c3.xAxis={type:'category',data:['CR1','CR3','CR5','CR7'],axisLabel:{fontSize:11,color:C.txt},axisLine:{lineStyle:{color:C.grid}}};
+c3.yAxis={type:'value',name:'%',min:0,max:100,axisLabel:{fontSize:11,color:C.txt,formatter:'{value}%'},splitLine:{lineStyle:{color:C.grid}}};
+c3.series=[
+ {name:'2025 实际',type:'bar',data:[38.1,55.6,70.9,81.1],itemStyle:{color:C.gray},label:{show:true,position:'top',formatter:'{c}%',fontSize:10,color:C.txt}},
+ {name:'2026E 中性',type:'bar',data:[23.7,51.2,69.5,80.4],itemStyle:{color:C.pink},label:{show:true,position:'top',formatter:'{c}%',fontSize:10,color:C.txt}}
+];
+mk('c3',c3);
+</script>
+</body>
+</html>

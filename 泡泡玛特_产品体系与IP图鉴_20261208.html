@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>泡泡玛特 · 产品体系与 IP 图鉴</title>
+<meta name="description" content="泡泡玛特产品品类全景 + 8大核心IP图鉴：毛绒/手办/MEGA/衍生品四大品类，点击IP卡片查看诞生年份、创作者、归属、代表系列与历年销售。">
+<style>
+:root{--bg:#f5f6f8;--card:#fff;--card2:#f8f9fb;--line:#e3e6ea;--txt:#1a2028;--sub:#6b7480;--blue:#2563c9;--amber:#d98a00;--teal:#0d9488;--up:#d92b2b;--down:#1a9c5b;--red:#d1001f;--pink:#e0508a;--purple:#7c4dff}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--txt);font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.7;padding:0 14px 60px;font-size:14px}
+.wrap{max-width:1040px;margin:0 auto}
+.topbar{position:sticky;top:0;z-index:50;background:rgba(245,246,248,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);margin:0 -14px;padding:10px 14px}
+.topbar-in{max-width:1040px;margin:0 auto;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.topbar .logo{font-weight:800;font-size:15px;color:var(--red);letter-spacing:.5px;white-space:nowrap}
+.topbar .logo small{font-weight:500;color:var(--sub);font-size:11px;margin-left:6px;letter-spacing:0}
+.topbar nav{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
+.topbar nav a{font-size:11.5px;color:var(--sub);padding:4px 9px;border-radius:6px;text-decoration:none;white-space:nowrap}
+.topbar nav a:hover{background:#fdeef3;color:var(--pink)}
+.cover{background:linear-gradient(120deg,#fff 0%,#fff6f9 45%,#f2f8ff 100%);border:1px solid var(--line);border-top:5px solid var(--red);border-radius:16px;padding:32px 34px 28px;margin:20px 0 18px;position:relative;overflow:hidden}
+.cover .kicker{font-size:11px;letter-spacing:2px;color:var(--pink);font-weight:700;margin-bottom:10px}
+.cover h1{font-size:29px;font-weight:820;line-height:1.25;margin-bottom:9px;letter-spacing:.3px}
+.cover h1 em{font-style:normal;color:var(--red)}
+.cover .lead{font-size:14px;color:var(--sub);max-width:810px;line-height:1.75;margin-bottom:18px}
+.cover .lead b{color:var(--txt)}
+.cover .badges{display:flex;gap:8px;flex-wrap:wrap}
+.cover .badge{font-size:11px;background:#fff;border:1px solid var(--line);border-radius:20px;padding:4px 12px;color:var(--sub)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin-bottom:16px;box-shadow:0 1px 3px rgba(0,0,0,.03)}
+.card.pink{border-top:4px solid var(--pink)}.card.blue{border-top:4px solid var(--blue)}.card.amber{border-top:4px solid var(--amber)}.card.teal{border-top:4px solid var(--teal)}.card.purple{border-top:4px solid var(--purple)}
+.card h2{font-size:18px;margin-bottom:6px;line-height:1.4}
+.card h2 .en{font-size:11px;color:var(--sub);font-weight:500;margin-left:8px;letter-spacing:1px}
+.card .sec-sub{color:var(--sub);font-size:12px;margin:2px 0 14px}
+table{width:100%;border-collapse:collapse;font-size:12px;margin:10px 0}
+th,td{border:1px solid var(--line);padding:7px 9px;text-align:right;vertical-align:top}
+th{background:var(--card2);color:var(--sub);font-weight:650}
+td:first-child,th:first-child{text-align:left}
+td.l,th.l{text-align:left}
+tr.hi{background:#f0f7f2}
+.up{color:var(--up)}.down{color:var(--down)}.blu{color:var(--blue)}.amb{color:var(--amber)}.pur{color:var(--purple)}.teal{color:var(--teal)}.mut{color:var(--sub)}.red{color:var(--red)}
+.strong{font-weight:750}
+.hl{background:#fdf0f5;border-left:3px solid var(--pink);padding:10px 13px;border-radius:6px;font-size:12.5px;margin:11px 0;line-height:1.72}
+.hl.g{background:#eaf7f0;border-left-color:var(--teal)}
+.hl.a{background:#fff8e8;border-left-color:var(--amber)}
+.hl.b{background:#eef4fd;border-left-color:var(--blue)}
+.note{font-size:11px;color:var(--sub);margin-top:9px;line-height:1.65}
+ul{margin:6px 0 0 18px;font-size:12.5px}li{margin-bottom:5px;line-height:1.65}
+.foot{font-size:10.5px;color:var(--sub);margin-top:22px;padding:16px;border-top:1px solid var(--line);line-height:1.75}
+
+/* 品类卡 */
+.cat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:14px}
+.cat{background:var(--card2);border:1px solid var(--line);border-radius:12px;overflow:hidden;cursor:pointer;transition:all .18s}
+.cat:hover{border-color:var(--pink);transform:translateY(-3px);box-shadow:0 8px 20px rgba(209,0,31,.10)}
+.cat img{width:100%;height:130px;object-fit:cover;display:block;background:#eee}
+.cat .body{padding:12px 13px}
+.cat .nm{font-size:14px;font-weight:750;margin-bottom:3px}
+.cat .v{font-size:19px;font-weight:820;color:var(--red)}
+.cat .p{font-size:11px;color:var(--sub)}
+.cat .d{font-size:11px;color:var(--sub);margin-top:6px;line-height:1.55}
+
+/* IP 图鉴网格 */
+.ip-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:14px}
+.ip-card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;cursor:pointer;transition:all .18s;position:relative}
+.ip-card:hover{border-color:var(--red);transform:translateY(-4px);box-shadow:0 10px 24px rgba(209,0,31,.13)}
+.ip-card .imgwrap{height:150px;overflow:hidden;background:#f3f4f6;position:relative}
+.ip-card img{width:100%;height:100%;object-fit:cover;transition:transform .3s}
+.ip-card:hover img{transform:scale(1.06)}
+.ip-card .rank{position:absolute;top:8px;left:8px;background:rgba(255,255,255,.92);border-radius:6px;padding:2px 8px;font-size:10px;font-weight:750;color:var(--red)}
+.ip-card .own{position:absolute;top:8px;right:8px;background:rgba(255,255,255,.92);border-radius:6px;padding:2px 8px;font-size:10px;color:var(--sub)}
+.ip-card .body{padding:12px 13px}
+.ip-card .nm{font-size:15px;font-weight:800;margin-bottom:2px}
+.ip-card .en{font-size:10px;color:var(--sub);letter-spacing:.5px}
+.ip-card .rev{display:flex;justify-content:space-between;align-items:baseline;margin-top:8px;padding-top:8px;border-top:1px solid var(--line)}
+.ip-card .rev .n{font-size:17px;font-weight:820;color:var(--txt)}
+.ip-card .rev .y{font-size:10.5px;color:var(--sub)}
+.ip-card .yoy{font-size:10.5px;margin-top:2px}
+.tier{display:inline-block;font-size:10px;padding:2px 7px;border-radius:5px;font-weight:650;margin-left:5px}
+.tier.t100{background:#fdeeee;color:#b91c1c}.tier.t50{background:#fff2e3;color:#a05a00}.tier.t20{background:#eef4fd;color:#1d4ea8}.tier.t10{background:#f0f7f2;color:#0d7a68}
+
+/* 详情弹层 */
+.overlay{display:none;position:fixed;inset:0;background:rgba(20,24,32,.55);z-index:100;align-items:center;justify-content:center;padding:18px;backdrop-filter:blur(3px)}
+.overlay.show{display:flex}
+.modal{background:var(--card);border-radius:18px;max-width:760px;width:100%;max-height:90vh;overflow-y:auto;box-shadow:0 24px 70px rgba(0,0,0,.28);position:relative}
+.modal .close{position:absolute;top:12px;right:14px;z-index:5;background:rgba(255,255,255,.95);border:1px solid var(--line);border-radius:50%;width:34px;height:34px;font-size:19px;color:var(--sub);cursor:pointer;line-height:32px;text-align:center}
+.modal .close:hover{color:var(--red);border-color:var(--red)}
+.modal-hero{height:230px;overflow:hidden;border-radius:18px 18px 0 0;background:#f3f4f6;position:relative}
+.modal-hero img{width:100%;height:100%;object-fit:cover}
+.modal-hero .cap{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(transparent,rgba(0,0,0,.62));color:#fff;padding:26px 24px 16px}
+.modal-hero .cap h3{font-size:25px;font-weight:820}
+.modal-hero .cap .sub{font-size:12px;opacity:.9;margin-top:2px}
+.modal-body{padding:22px 24px 26px}
+.modal-body .kv{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:18px}
+.modal-body .kv .cell{background:var(--card2);border:1px solid var(--line);border-radius:9px;padding:10px}
+.modal-body .kv .cell .k{font-size:10px;color:var(--sub)}
+.modal-body .kv .cell .v{font-size:13px;font-weight:750;margin-top:2px}
+.modal-body h4{font-size:14px;color:var(--red);margin:16px 0 7px;padding-left:9px;border-left:3px solid var(--red)}
+.modal-body p{font-size:12.5px;line-height:1.78;color:var(--txt)}
+.modal-body .timeline{border-left:2px solid var(--line);margin:8px 0 4px 8px;padding-left:16px}
+.modal-body .timeline .yr{position:relative;margin-bottom:11px;font-size:12.5px}
+.modal-body .timeline .yr::before{content:"";position:absolute;left:-22px;top:7px;width:9px;height:9px;border-radius:50%;background:var(--red);border:2px solid #fff;box-shadow:0 0 0 1px var(--red)}
+.modal-body .timeline .yr b{color:var(--red);margin-right:7px}
+.modal-body .series{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.modal-body .series span{font-size:11px;background:#fdf0f5;color:#a32047;border:1px solid #f3d2df;border-radius:20px;padding:3px 10px}
+.modal-body .chart-mini{height:190px;margin-top:10px;border:1px solid var(--line);border-radius:10px;padding:8px}
+.hint{font-size:11px;color:var(--sub);background:#eef4fd;border:1px solid #c9dcf6;border-radius:8px;padding:9px 12px;margin-top:10px}
+@media(max-width:680px){
+  .cover{padding:26px 22px}.cover h1{font-size:23px}
+  .cat-grid,.ip-grid{grid-template-columns:1fr 1fr;gap:9px}
+  .cat img,.ip-card .imgwrap{height:115px}
+  .modal-body .kv{grid-template-columns:1fr 1fr}
+  .modal-hero{height:190px}
+  .topbar nav{display:none}
+  table{font-size:10.5px}
+}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.5.0/dist/echarts.min.js"></script>
+</head>
+<body>
+
+<div class="topbar"><div class="topbar-in">
+  <div class="logo">泡泡玛特 · 产品图鉴<small>产品体系 / IP 历史 / 2026.12.08</small></div>
+  <nav><a href="#pcat">产品品类</a><a href="#ipbook">IP 图鉴</a><a href="#logic">商业逻辑</a></nav>
+</div></div>
+
+<div class="wrap">
+
+<div class="cover">
+  <div class="kicker">PRODUCT &amp; IP ATLAS · 2026</div>
+  <h1>泡泡玛特 · <em>产品体系与 IP 图鉴</em></h1>
+  <p class="lead">按<b>品类</b>看它卖什么，按<b>IP</b>看它靠谁卖。四大品类（毛绒 / 手办 / MEGA / 衍生品）构成产品矩阵，8 个核心 IP 构成收入支柱。点击任意 IP 卡片，查看<b>诞生年份、创作者、归属历史、代表系列、历年销售额</b>。</p>
+  <div class="badges">
+    <span class="badge">8 大核心 IP</span>
+    <span class="badge">4 大产品品类</span>
+    <span class="badge">2025 年报 + 2026 中报口径</span>
+    <span class="badge">数据更新 2026-12-08</span>
+  </div>
+</div>
+
+<!-- 一、产品品类 -->
+<div class="card pink" id="pcat">
+  <h2>一、产品品类：毛绒压倒手办<span class="en">PRODUCT CATEGORIES</span></h2>
+  <p class="sec-sub">2025 年首次披露完整品类结构；2026 中报 MEGA 不再单列，并入衍生品。点击品类卡查看说明。</p>
+  <div class="cat-grid" id="catGrid"></div>
+  <table>
+    <tr><th class="l">品类</th><th>2025 营收(亿)</th><th>占比25</th><th>2026H1(亿)</th><th>占比H1</th><th>H1同比</th></tr>
+    <tr class="hi"><td class="l">毛绒（搪胶毛绒/挂件）</td><td>187.08</td><td class="up">50.4%</td><td>98.25</td><td class="up">57.2%</td><td class="up">+60.0%</td></tr>
+    <tr><td class="l">手办（盲盒/收藏）</td><td>120.23</td><td>32.4%</td><td>51.92</td><td>30.2%</td><td class="up">+0.3%</td></tr>
+    <tr><td class="l">MEGA 珍藏系列</td><td>19.16</td><td>5.2%</td><td colspan="3" class="mut">不再单列，并入衍生品及其他</td></tr>
+    <tr><td class="l">衍生品及其他</td><td>44.73</td><td>12.0%</td><td>21.55</td><td>12.6%</td><td class="down">−15.8%</td></tr>
+  </table>
+  <div class="hl">品类迁移的本质：<b>毛绒（搪胶毛绒挂件）凭"社交货币 + 展示性 + 可搭配"成为现象级载体</b>，从 2024 年 21.7% 一路冲到 2026H1 的 57.2%。手办近乎零增长（H1 +0.3%），"盲盒手办公司"标签已被改写。</div>
+</div>
+
+<!-- 二、IP 图鉴 -->
+<div class="card blue" id="ipbook">
+  <h2>二、IP 图鉴：8 大核心 IP<span class="en">IP ATLAS</span></h2>
+  <p class="sec-sub">按 2025 全年收入排序。金额单位人民币亿元。<b>点击卡片查看完整历史</b>。</p>
+  <div class="hint">提示：点击任意 IP 卡片 → 弹出该 IP 的诞生故事 / 创作者 / 归属 / 代表系列 / 逐年销售曲线。</div>
+  <div class="ip-grid" id="ipGrid"></div>
+  <div class="note" style="margin-top:14px">* 授权 IP（2025 年 33.82 亿）与其他艺术家 IP（24.64 亿）为聚合口径，非单一 IP，未列入图鉴卡片。THE MONSTERS 为系列口径（含 LABUBU / ZIMOMO / MOKOKO 等），LABUBU 是其头牌角色。</div>
+</div>
+
+<!-- 三、商业逻辑 -->
+<div class="card teal" id="logic">
+  <h2>三、产品 × IP 的商业逻辑<span class="en">HOW IT WORKS</span></h2>
+  <div class="grid2" style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+    <div class="box" style="background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:14px">
+      <div style="font-size:13px;font-weight:750;margin-bottom:6px">IP × 品类协同</div>
+      <div style="font-size:11.5px;color:var(--sub);line-height:1.65">毛绒成为第一大品类，恰是 LABUBU / 星星人等"搪胶毛绒"IP 的表达载体。IP 靠毛绒放大商业价值，毛绒靠 IP 维持溢价——这是同一件事的两面。</div>
+    </div>
+    <div class="box" style="background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:14px">
+      <div style="font-size:13px;font-weight:750;margin-bottom:6px">签约 → 上市：1.5–3 年孵化时滞</div>
+      <div style="font-size:11.5px;color:var(--sub);line-height:1.65">SKULLPANDA 签后打磨约 2 年才出首系列；星星人从绘本形象到签约上市跨 4 年。爆款节奏由流程决定，不是单点押注。</div>
+    </div>
+    <div class="box" style="background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:14px">
+      <div style="font-size:13px;font-weight:750;margin-bottom:6px">归属 = 财务安全性</div>
+      <div style="font-size:11.5px;color:var(--sub);line-height:1.65">MOLLY（已收购）、HIRONO / Zsiga（内部孵化）版权自有，无续约风险；LABUBU / SKULLPANDA / CRYBABY / DIMOO / 星星人为授权+分成结构，需盯条款变化。</div>
+    </div>
+    <div class="box" style="background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:14px">
+      <div style="font-size:13px;font-weight:750;margin-bottom:6px">先卖货，后补故事</div>
+      <div style="font-size:11.5px;color:var(--sub);line-height:1.65">迪士尼先有内容再卖周边；泡泡玛特反过来——先用盲盒把形象铺开卖火，再回头补绘本、世界观与展览。效率更高，但 IP 寿命也更依赖持续运营。</div>
+    </div>
+  </div>
+  <div class="hl a">生命周期分层：<b>LABUBU 是唯一"外部签来做成百亿级"的 IP</b>（2025 年 141.6 亿）；星星人是接棒者（2026H1 26.5 亿，+580.6%）；MOLLY 已从增长引擎变为稳定现金流（2026H1 −33.6%）。</div>
+</div>
+
+<div class="foot">
+  数据来源：泡泡玛特 2025 年报（港交所 2026-03-25）、2026 中期报告、公司官网及公开百科资料；IP 历史含媒体口径差异，已在详情中标注。配图为公开渠道典型产品形象，仅作个人研究识别用途。<br>
+  仅供个人投资学习，不构成投资建议。市场有风险，决策需独立判断。
+</div>
+
+</div>
+
+<!-- 详情弹层 -->
+<div class="overlay" id="overlay" onclick="if(event.target===this)closeModal()">
+  <div class="modal" id="modal">
+    <button class="close" onclick="closeModal()">×</button>
+    <div class="modal-hero"><img id="mImg" src="" alt=""><div class="cap"><h3 id="mName"></h3><div class="sub" id="mSub"></div></div></div>
+    <div class="modal-body">
+      <div class="kv" id="mKv"></div>
+      <h4>诞生与归属</h4><p id="mStory"></p>
+      <h4>关键历史</h4><div class="timeline" id="mTimeline"></div>
+      <h4>代表产品系列</h4><div class="series" id="mSeries"></div>
+      <h4>历年销售额（亿元）</h4><div class="chart-mini"><canvas id="mChart"></canvas></div>
+      <div class="note" id="mNote"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const IMG='popmart-img/';
+const cats=[
+  {img:IMG+'labubu.jpg',nm:'毛绒 / 挂件',v:'187.1',p:'占比 50.4%',d:'搪胶毛绒、毛绒挂件、包挂；2026H1 升至 57.2%，第一大品类'},
+  {img:IMG+'molly.jpg',nm:'手办 / 盲盒',v:'120.2',p:'占比 32.4%',d:'经典盲盒与收藏手办；2026H1 同比仅 +0.3%，增长停滞'},
+  {img:IMG+'skullpanda.png',nm:'MEGA 珍藏',v:'19.2',p:'占比 5.2%',d:'100%/400%/1000% 大娃；2026 中报起不再单列，并入衍生品'},
+  {img:IMG+'crybaby.jpg',nm:'衍生品及其他',v:'44.7',p:'占比 12.0%',d:'徽章、水杯、冰箱贴、卡牌、甜品/珠宝等新业态'}
+];
+const ips=[
+  {
+    id:'labubu',nm:'LABUBU / THE MONSTERS',en:'THE MONSTERS',img:'labubu.jpg',rank:1,own:'授权+分成',
+    rev:'141.61',yoy:'+365.7%',tier:'100亿+',tcls:'t100',
+    kv:[['诞生','2015 年'],['创作者','龙家升 Kasing Lung'],['签约','2019 年'],['归属','独家授权（已收购传闻见注）']],
+    story:'龙家升 1972 年生于中国香港，6 岁随家移居荷兰，靠北欧民间传说与童书培养绘画兴趣。2015 年创作 THE MONSTERS 精灵天团系列绘本，《神秘的布卡》中首次出现 LABUBU——毛茸茸、咧嘴露出九颗尖牙的"丑萌"精灵。2017 年泡泡玛特在中国香港潮玩展发现该 IP，谈判约两年后于 2019 年签独家授权。首套产品「THE MONSTERS 森林音乐会系列」2019-04-12 在上海 STS 首发。真正引爆全球的是搪胶毛绒挂件品类，叠加 BLACKPINK Lisa 等明星带货，2024 年收入 30.4 亿（+726%），2025 年冲到 141.6 亿（+366%），成为潮玩史上首个百亿 IP。',
+    timeline:[['2015','龙家升创作 THE MONSTERS 绘本，LABUBU 首次登场'],['2019','与泡泡玛特签独家授权；4 月森林音乐会系列首发'],['2022–23','年收入 2.63 / 3.68 亿，长期未超总营收 10%'],['2024','Lisa 带货引爆，收入 30.41 亿，同比 +726%'],['2025','收入 141.61 亿（+365.7%），占比 38.1%，首个百亿 IP'],['2026H1','收入 44.54 亿，占比回落至 26.0%（−7.5%）']],
+    series:['森林音乐会（2019）','精灵三部曲','怪味便利店快闪','搪胶毛绒挂件','前方高能系列','可口可乐联名','MEGA 大娃'],
+    years:['2022','2023','2024','2025','2026H1'],vals:[2.63,3.68,30.41,141.61,44.54],
+    note:'归属注：王宁 2025 年股东会明确"THE MONSTERS 我们已经完全收购了"，段永平 2026-08 雪球核验"版权已归泡泡玛特、不存在续签问题，作者保留分成权"。上方"授权+分成"指授权历史起点，当前应以"已收购+分成权"理解。'
+  },
+  {
+    id:'skullpanda',nm:'SKULLPANDA',en:'SKULLPANDA',img:'skullpanda.png',rank:2,own:'全球独家授权',
+    rev:'35.40',yoy:'+170.6%',tier:'20-50亿',tcls:'t20',
+    kv:[['诞生','2018 年'],['创作者','熊喵 XiongMiao'],['签约','2018–2019 年'],['归属','全球独家授权']],
+    story:'设计师熊喵拥有十余年游戏概念/美术设计经验，2018 年成立工作室 LAZYNORTH 并推出同名潮玩 SKULLPANDA。Skull 代表酷感与暗黑，Panda 代表柔和与治愈；形象设定为可穿梭时空的"宇宙共生体"，无固定性别，宇航员头盔 + 球形双辫 + 圆润短腿。2019 年泡泡玛特在北京潮玩展发现，洽谈大半年达成合作；首个系列「密林古堡」2020-09 上线，当天 27.6 万件售罄，创当时最快销售纪录。2025 年收入 35.4 亿，稳居第二大 IP。',
+    timeline:[['2018','熊喵成立工作室，推出 SKULLPANDA'],['2019','北京潮玩展被泡泡玛特发现并达成合作'],['2020.09','首套「密林古堡」首发，27.6 万件一天售罄'],['2024','收入 13.08 亿'],['2025','收入 35.40 亿（+170.6%），第二大 IP'],['2026H1','收入 15.51 亿，占比 9.0%（+27.1%）']],
+    series:['密林古堡','无垠之象','餐桌系列','围困计（新加坡国家博物馆展）','暗黑治愈系'],
+    years:['2023','2024','2025','2026H1'],vals:[10.25,13.08,35.40,15.51],
+    note:'口径提示：签约年份公司官方口径为 2018 年，部分媒体写 2019 年，两者并存。所谓"2020 年被收购"未见公司公告支持，按全球独家授权理解更稳妥。'
+  },
+  {
+    id:'crybaby',nm:'CRYBABY 哭娃',en:'CRYBABY',img:'crybaby.jpg',rank:3,own:'艺术家工作室自有',
+    rev:'29.29',yoy:'+151.4%',tier:'20-50亿',tcls:'t20',
+    kv:[['诞生','2017 年'],['创作者','Nisa Srikumdee'],['签约','2020–2021 年'],['归属','Molly Factory 自有']],
+    story:'泰国艺术家 Molly Yllom（本名 Nisa Srikumdee，与 MOLLY 重名但完全无关）2017 年因痛失金毛爱犬 Somchun，在悲伤中创作出永远挂着泪珠的 CRYBABY——双翘发辫取自狗耳造型，脸颊两滴泪珠表达情绪。设定为"无性别、非人类，万物深处的情绪象征"，主张 It\'s okay to cry。她从 Instagram 走红后被泡泡玛特主动接洽，是首位与泡泡玛特签约的泰国艺术家、也是首位签约的女性国际艺术家。2024 年因 Lisa 包挂带动全球爆红，收入 11.65 亿（+1537%），2025 年达 29.29 亿。',
+    timeline:[['2017','艺术家痛失爱犬后创作 CRYBABY'],['2020–21','与泡泡玛特合作，首推「丛林探险」盲盒'],['2024','收入 11.65 亿（+1537%），最快破十亿新 IP'],['2025','收入 29.29 亿（+151.4%）；Crybunny/Cryteddy 三形象集合展'],['2026H1','收入 16.33 亿，占比 9.5%']],
+    series:['丛林探险','Crying Again','× 飞天小女警','Wild But Cutie','Shiny Shiny','眼泪工厂毛绒','哭娃三姐妹展'],
+    years:['2023','2024','2025','2026H1'],vals:[0.71,11.65,29.29,16.33],
+    note:'版权归属为艺术家工作室 Molly Factory 自有，泡泡玛特独家运营。合作起始年公司口径 2020、品牌方口径 2021，两者并存。'
+  },
+  {
+    id:'molly',nm:'MOLLY',en:'MOLLY',img:'molly.jpg',rank:4,own:'全球版权已收购',
+    rev:'28.97',yoy:'+38.4%',tier:'20-50亿',tcls:'t20',
+    kv:[['诞生','2006 年'],['创作者','王信明 Kenny Wong'],['签约','2016 年'],['归属','2019 年收购全球版权']],
+    story:'中国香港艺术家王信明 2006 年在一次慈善绘画活动上遇到金发、湖绿色眼睛、嘟嘴作画的小女孩，据此创作 MOLLY——标志性的湖蓝色大眼（虹膜占比极大、无瞳孔）、泪痣与嘟嘴。此后长期在日本、港台以设计师玩具流通，单款仅几十至两百件。2016 年王宁发微博征询用户偏好，MOLLY 呼声最高，3 月签中国大陆独家授权；8 月「MOLLY 星座系列」天猫 4 秒售罄。2019 年完成全球版权收购，成为公司最稳的自有 IP。2021 年推出 MEGA 珍藏系列（400%/1000%），2026 年举办 20 周年特展。',
+    timeline:[['2006','王信明创作 MOLLY 初代形象'],['2016.03','与泡泡玛特签大陆独家授权'],['2016.08','星座系列天猫 4 秒售罄'],['2019','完成全球版权收购'],['2021.06','MEGA 珍藏系列推出'],['2025','收入 28.97 亿（+38.4%），增速头部最低'],['2026','20 周年特展；H1 收入 9.01 亿（−33.6%）']],
+    series:['星座系列','宫廷瑞兽（故宫联名）','MEGA 珍藏','SPACE MOLLY','BABY MOLLY','ROYAL MOLLY','20 周年特展'],
+    years:['2023','2024','2025','2026H1'],vals:[10.20,20.93,28.97,9.01],
+    note:'MOLLY 已从增长引擎转为稳定现金流：2026H1 同比 −33.6%，是唯一明显负增长的老牌头部 IP。'
+  },
+  {
+    id:'dimoo',nm:'DIMOO',en:'DIMOO WORLD',img:'dimoo.jpg',rank:5,own:'独家授权',
+    rev:'27.77',yoy:'+205.3%',tier:'20-50亿',tcls:'t20',
+    kv:[['诞生','2017 年'],['创作者','Ayan Deng 邓雅妍'],['签约','2017 / 2019 年'],['归属','独家授权']],
+    story:'广州美术学院 2017 届毕业生 Ayan Deng 创立 YAN Studio，花两年构建完整的 DIMOO WORLD 梦境世界，才让这个害羞男孩走向泡泡玛特。DIMOO 头发里藏着一朵随心情变形的小云 Baby Cloud，现实里是想交朋友却胆怯的男孩，梦里则是探险家。2019-07 首套「迷途动物系列」发售，此后成为联名数量最多的角色——优衣库、哈根达斯、科颜氏、巴黎水、肯德基、迪士尼、皮克斯。2025 年收入 27.77 亿（+205%）。',
+    timeline:[['2017','Ayan 创作 DIMOO WORLD 并参加 BTS 展'],['2019.07','首套「迷途动物系列」发售'],['2020–24','太空旅行、水族馆、午夜马戏团等系列'],['2025','× 迪士尼联名；收入 27.77 亿（+205%）'],['2026H1','收入 16.19 亿，占比 9.4%（+46.5%）']],
+    series:['迷途动物','水族馆','太空旅行','The Missing Day','× 迪士尼','× 皮克斯','× 优衣库'],
+    years:['2023','2024','2025','2026H1'],vals:[7.38,9.10,27.77,16.19],
+    note:'签约年份存在媒体口径差异（2017 漫展发现 vs 2019 正式签约），招股书以 2019 年迷途动物为首次合作。'
+  },
+  {
+    id:'twinkle',nm:'星星人',en:'TWINKLE TWINKLE',img:'twinkle.jpg',rank:6,own:'独家授权',
+    rev:'20.56',yoy:'+1599%',tier:'20-50亿',tcls:'t20',
+    kv:[['诞生','2020 年'],['创作者','大欣 + 阿力'],['签约','2024 年'],['归属','独家授权']],
+    story:'星星人源自插画师大欣与阿力 2020 年绘本《梦之岛》中的配角——戴着兜帽、脸蛋红扑扑的小星星。核心理念"Stars can\'t shine without darkness"（没有黑暗，星星也无法闪耀），讲述关于勇气、思念与爱的群像故事。签约前由超级元气工厂运营，曾与得力等联名反响平平。2023 年上海 STS 以几平方米小展台亮相，被泡泡玛特看中，2024 年正式签约。团队耗时一年多把 2D 彩铅风格转成 3D 潮玩。2024-08 首代「我们都是星星人」推出，签约半年即破亿；2025 年 20.56 亿，2026H1 达 26.5 亿（+580.6%），从第 6 位跃升至第 2，成为 LABUBU 热度回落期的接棒者。',
+    timeline:[['2020','绘本《梦之岛》中作为配角诞生'],['2023','上海 STS 首次以潮玩形态亮相'],['2024','泡泡玛特签约；8 月首代「我们都是星星人」'],['2025.08','好梦气象局系列秒罄，整盒溢价 3 倍'],['2025','收入 20.56 亿（+1599%），史上最快破亿新 IP'],['2026H1','收入 26.50 亿（+580.6%），升至第 2 位']],
+    series:['我们都是星星人','来自星星的礼物','123！星星人','好梦气象局','美味时刻','怦然星动','主题展'],
+    years:['2024','2025','2026H1'],vals:[1.21,20.56,26.50],
+    note:'配图使用本地素材库星星人主题展现场图（高清）。2026H1 星星人 26.5 亿已超过 2025 全年 20.56 亿。'
+  },
+  {
+    id:'hirono',nm:'HIRONO 小野',en:'HIRONO',img:'hirono.jpg',rank:7,own:'内部孵化·自有',
+    rev:'17.35',yoy:'+138.8%',tier:'10-20亿',tcls:'t10',
+    kv:[['诞生','2020 年构思 / 2021 首发'],['创作者','Lang 郎家辉'],['签约','内部孵化'],['归属','版权 100% 自有']],
+    story:'Lang（郎家辉）是泡泡玛特联合创始人兼艺术总监、inner flow 负责人。孩子出生后他写信并作画，画中的孩子最终成了 HIRONO——标志性的厌世脸、蓬乱头发、忧郁眼神与微噘嘴，表达孤独、迷惘、童心与自我对话。名字取自日语"广野"/"广莫之野"。2021-10-01 首套「The Other One」系列（12 常规 + 隐藏 Dreaming 1:144）发售，同期在北京松美术馆办展。2022 年《房间里的大象》成为泡泡玛特首个 IP 独立艺术展；2025 年全球首店落地上海。',
+    timeline:[['2020','Lang 在孩子出生后构思形象'],['2021.10','首套「The Other One」发售 + 松美术馆展'],['2022','《房间里的大象》首个 IP 独立艺术展'],['2024','× 小王子联名；收入 7.27 亿'],['2025','全球首店开业；收入 17.35 亿'],['2026H1','收入 10.09 亿，占比 5.9%']],
+    series:['The Other One','小小的使坏','哑剧','Shelter','Echo 回声','× 小王子','× 哈利波特','驯化的野草'],
+    years:['2023','2024','2025','2026H1'],vals:[3.51,7.27,17.35,10.09],
+    note:'版权完全自有，不涉外部授权。2025 年 BTS 成员 V 携带带动二手价破 175 美元。'
+  },
+  {
+    id:'zsiga',nm:'Zsiga',en:'ZSIGA',img:'zsiga.jpg',rank:8,own:'内部孵化·自有',
+    rev:'~2.1',yoy:'高增长',tier:'10亿以下',tcls:'t10',
+    kv:[['诞生','2022 年'],['创作者','吾丹丹 Dan'],['签约','PDC 内部孵化'],['归属','版权 100% 自有']],
+    story:'Zsiga 出自泡泡玛特内部 IP 孵化工作室 PDC（POP Design Center，2017 年成立），设计师吾丹丹 Dan 创作。形象是"带刺的小孩"——刺是自我保护的武器，不用来伤人；脚边小狗是情绪同频的好友。崇尚自由、率真倔强，粉丝昵称"嘎子姐"。2022-08 首套「森林漫步」发售，2023-08 广州天环广场首家主题店开业。2024 年成为第 16 届全国大学生广告艺术大赛命题 IP。2026 年推出首套 MINI 可动盲盒「人生秀场」。',
+    timeline:[['2022.08','首套「森林漫步」发售'],['2023.06','「我们，如此可爱」等系列'],['2023.08','广州首家主题定制店开业'],['2024','收入约 2.45 亿；全国大广赛命题 IP'],['2026','首套 MINI 可动盲盒「人生秀场」'],['2026H1','收入 2.98 亿，占比 1.7%']],
+    series:['森林漫步','我们如此可爱','窗里窗外','这个世界没有大人','人生秀场 MINI','× Care Bears'],
+    years:['2024','2025','2026H1'],vals:[2.45,2.11,2.98],
+    note:'2025 年报未单列 Zsiga（含在其他艺术家 IP），2.11 亿为半年报口径推算；2026 中报重新单列，跨年不可直接比较。'
+  }
+];
+
+// 渲染品类卡
+document.getElementById('catGrid').innerHTML=cats.map(c=>`
+ <div class="cat" onclick="document.getElementById('ipbook').scrollIntoView({behavior:'smooth'})">
+   <img src="${c.img}" alt="${c.nm}"><div class="body">
+   <div class="nm">${c.nm}</div><div class="v">${c.v}<span style="font-size:11px;color:var(--sub);font-weight:500"> 亿</span></div>
+   <div class="p">${c.p}</div><div class="d">${c.d}</div></div></div>`).join('');
+
+// 渲染IP卡
+document.getElementById('ipGrid').innerHTML=ips.map((p,i)=>`
+ <div class="ip-card" onclick="openModal(${i})">
+   <div class="imgwrap"><img src="${IMG+p.img}" alt="${p.nm}" loading="lazy">
+     <span class="rank">#${p.rank}</span><span class="own">${p.own}</span></div>
+   <div class="body"><div class="nm">${p.nm}</div><div class="en">${p.en}</div>
+     <div class="rev"><span class="n">${p.rev}<span style="font-size:10px;font-weight:500;color:var(--sub)"> 亿</span></span><span class="y">2025 收入</span></div>
+     <div class="yoy"><span class="up">${p.yoy}</span><span class="tier ${p.tcls}">${p.tier}</span></div>
+   </div></div>`).join('');
+
+let chart=null;
+function openModal(i){
+  const p=ips[i];
+  document.getElementById('mImg').src=IMG+p.img;
+  document.getElementById('mName').textContent=p.nm;
+  document.getElementById('mSub').textContent=p.en+' · '+p.own;
+  document.getElementById('mKv').innerHTML=p.kv.map(x=>`<div class="cell"><div class="k">${x[0]}</div><div class="v">${x[1]}</div></div>`).join('');
+  document.getElementById('mStory').textContent=p.story;
+  document.getElementById('mTimeline').innerHTML=p.timeline.map(x=>`<div class="yr"><b>${x[0]}</b>${x[1]}</div>`).join('');
+  document.getElementById('mSeries').innerHTML=p.series.map(s=>`<span>${s}</span>`).join('');
+  document.getElementById('mNote').textContent=p.note;
+  document.getElementById('overlay').classList.add('show');
+  document.body.style.overflow='hidden';
+  setTimeout(()=>{
+    if(chart){chart.dispose();}
+    chart=echarts.init(document.getElementById('mChart'));
+    chart.setOption({
+      grid:{left:44,right:12,top:18,bottom:26},
+      xAxis:{type:'category',data:p.years,axisLabel:{fontSize:10}},
+      yAxis:{type:'value',axisLabel:{fontSize:10}},
+      tooltip:{trigger:'axis'},
+      series:[{type:'bar',data:p.vals,barWidth:'46%',
+        itemStyle:{color:'#d1001f',borderRadius:[4,4,0,0]},
+        label:{show:true,position:'top',fontSize:10,formatter:'{c}'}}]
+    });
+  },80);
+}
+function closeModal(){
+  document.getElementById('overlay').classList.remove('show');
+  document.body.style.overflow='';
+}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+</script>
+</body>
+</html>

@@ -69,11 +69,7 @@ const SITE = {
           d: "30+ 份专题熔成一册：情绪设计工业化、IP 矩阵与艺术家归属、全球化换挡、集团化与护城河，以及调整年的估值与跟踪清单。",
           m: "9 章 · 30+ 份专题",
           tag: "公司研究", views: 9200, u: "invest-popmart.html",
-          chips: [
-            { t: "商业模式" }, { t: "IP 矩阵" },
-            { t: "产品与 IP 图鉴", u: "泡泡玛特_产品体系与IP图鉴_20261208.html" },
-            { t: "全球化" }, { t: "估值与跟踪" }
-          ]
+          chips: [{ t: "商业模式" }, { t: "IP 矩阵" }, { t: "全球化" }, { t: "估值与跟踪" }]
         },
         {
           t: "五粮液 · 投资价值总览",
@@ -131,6 +127,12 @@ const SITE = {
         { t: "伊斯兰 · 7 部", d: "古兰经、安萨里《救迷者》、鲁米诗选、伊本·赫勒敦《历史绪论》等。", tag: "亚洲", views: 3100, u: "reading.html" },
         { t: "印度 · 11 部 / 日本 · 10 部", d: "奥义书、薄伽梵歌、罗摩衍那；万叶集、源氏物语、枕草子、松尾芭蕉。", tag: "亚洲", views: 2800, u: "reading.html" }
       ]
+    },
+    {
+      key: "guestbook", file: "message.html", zh: "留言板", en: "GUESTBOOK",
+      short: "匿名留一句，只发给我，别人看不到。",
+      intro: "写下一句话，只发给我。别人看不到。",
+      items: []
     }
   ]
 };
@@ -189,7 +191,7 @@ function renderHome() {
         <span class="line1"><span class="zh">${esc(s.zh)}</span><span class="en">${esc(s.en)}</span></span>
         <span class="desc">${esc(s.short)}</span>
       </span>
-      <span class="count">${pad(s.items.length)}</span>
+      <span class="count">${s.key === 'guestbook' ? 'NEW' : pad(s.items.length)}</span>
       <span class="arrow" aria-hidden="true">→</span>
     </a>`;
   }).join('');
@@ -326,4 +328,4 @@ function renderOverview(s, tone) {
 initCommon();
 const page = document.body.dataset.page;
 if (page === 'home') renderHome();
-else renderDetail(page);
+else if (page !== 'message') renderDetail(page);

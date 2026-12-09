@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>留言板 · LYH</title>
+<meta name="description" content="LYH 的私密留言板 — 不用注册，写下一句话，只发给我。">
+<meta name="theme-color" content="#fffaf3">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23d1001f'/%3E%3Ctext x='32' y='46' font-size='38' font-family='Arial,sans-serif' font-weight='bold' text-anchor='middle' fill='%23ffffff'%3EL%3C/text%3E%3Crect x='42' y='8' width='15' height='5' rx='2.5' fill='%2357cf95'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body data-page="message">
+<div class="wrap">
+  <header>
+    <a class="back" href="index.html">← 返回索引</a>
+    <span class="brand" id="brand">LYH / GUESTBOOK</span>
+    <button class="theme" id="themeBtn" aria-label="切换深浅主题">DARK</button>
+  </header>
+
+  <main>
+    <h1><span id="h1Text">留言板</span><span class="cursor" aria-hidden="true"></span></h1>
+    <p class="intro" id="intro">写下一句话，直接发到我邮箱。别人看不到。</p>
+    <div class="meta" id="meta">私密送达 · 仅站长邮箱可见 · 最多 500 字</div>
+
+    <section class="gb-form-wrap" aria-label="写留言">
+      <form class="gb-form" id="gbForm"
+            action="https://formsubmit.co/ajax/307169825@qq.com"
+            method="POST" autocomplete="off">
+        <input type="hidden" name="_subject" value="[LYH 留言板] 新留言">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_captcha" value="false">
+        <div class="gb-row">
+          <input class="gb-input" id="gbName" name="name" type="text" maxlength="24"
+                 placeholder="昵称（可不填，默认匿名访客）" aria-label="昵称">
+          <span class="gb-count" id="gbCount">0 / 500</span>
+        </div>
+        <textarea class="gb-input gb-textarea" id="gbText" name="message" maxlength="500"
+                  rows="4" placeholder="想说的话…" aria-label="留言内容" required></textarea>
+        <div class="gb-hp" aria-hidden="true">
+          <label>网站 <input type="text" name="website" id="gbWebsite" tabindex="-1" autocomplete="off"></label>
+        </div>
+        <div class="gb-actions">
+          <span class="gb-status" id="gbStatus" role="status" aria-live="polite"></span>
+          <button class="gb-submit" id="gbSubmit" type="submit">留下这句话 →</button>
+        </div>
+      </form>
+    </section>
+
+    <div class="gb-note">
+      <p>留言通过邮件直达站长，不会显示在这个页面上，也不会广播给其他访客。</p>
+      <p>想留邮箱方便回复也可以写在内容里；不留则匿名送达。</p>
+    </div>
+  </main>
+
+  <footer>
+    <span>© <span id="year"></span> LYH</span>
+    <span class="foot" id="foot"></span>
+  </footer>
+</div>
+<script src="assets/site.js"></script>
+<script src="assets/message.js"></script>
+</body>
+</html>

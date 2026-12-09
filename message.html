@@ -20,11 +20,11 @@
   <main>
     <h1><span id="h1Text">留言板</span><span class="cursor" aria-hidden="true"></span></h1>
     <p class="intro" id="intro">写下一句话，直接发到我邮箱。别人看不到。</p>
-    <div class="meta" id="meta">私密送达 · 仅站长邮箱可见 · 最多 500 字</div>
+    <div class="meta" id="meta">私密送达 · 本机自动留存 · 最多 500 字</div>
 
     <section class="gb-form-wrap" aria-label="写留言">
       <form class="gb-form" id="gbForm"
-            action="https://formsubmit.co/ajax/307169825@qq.com"
+            action="https://formsubmit.co/ajax/7272594e721b0fb11ece398273ac8dd0"
             method="POST" autocomplete="off">
         <input type="hidden" name="_subject" value="[LYH 留言板] 新留言">
         <input type="hidden" name="_template" value="table">
@@ -46,8 +46,17 @@
       </form>
     </section>
 
+    <section class="gb-mine" id="gbMineSection" aria-label="我留过的话">
+      <div class="gb-mine-head">
+        <h2>我留过的话 <span class="gb-mine-badge">仅本机可见</span></h2>
+        <button class="gb-mine-clear" id="gbMineClear" type="button">清空</button>
+      </div>
+      <p class="gb-mine-tip">只显示这台设备、这个浏览器写过的留言；其他人看不到。站长从邮箱里看全部留言。</p>
+      <div class="gb-mine-list" id="gbMineList"></div>
+    </section>
+
     <div class="gb-note">
-      <p>留言通过邮件直达站长，不会显示在这个页面上，也不会广播给其他访客。</p>
+      <p>留言通过邮件直达站长，不会公开展示给其他访客；同时自动留一份在你自己的浏览器里。</p>
       <p>想留邮箱方便回复也可以写在内容里；不留则匿名送达。</p>
     </div>
   </main>
